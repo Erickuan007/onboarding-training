@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>合思新员工入职视频</title>
+    <style>
+        /* 基础样式 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+
+        /* 密码模态框样式 */
+        .modal {
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 400px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .modal-content h3 {
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        .modal-content input[type="password"] {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 20px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+
+        .modal-controls {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        .modal-controls button {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .modal-controls button:first-child {
+            background-color: #667eea;
+            color: white;
+        }
+
+        .modal-controls button:last-child {
+            background-color: #ccc;
+            color: #333;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* 头部样式 */
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            color: white;
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        /* 主内容区域 */
+        .main-content {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        /* 视频播放器区域 */
+        .video-section {
+            flex: 1;
+            min-width: 400px;
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .video-player {
+            width: 100%;
+            height: 400px;
+            background: #000;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .video-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .video-placeholder h2 {
+            margin-bottom: 10px;
+            font-size: 1.8em;
+        }
+
+        .video-placeholder p {
+            opacity: 0.8;
+            margin-bottom: 20px;
+        }
+
+        .play-button {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            border: 3px solid white;
+            color: white;
+            font-size: 2em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .play-button:hover {
+            background: rgba(255, 255, 255, 0.5);
+            transform: scale(1.1);
+        }
+
+        /* 章节选择区域 */
+        .chapters-section {
+            width: 300px;
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .chapters-section h2 {
+            margin-bottom: 20px;
+            color: #667eea;
+            font-size: 1.5em;
+        }
+
+        .chapter-list {
+            list-style: none;
+        }
+
+        .chapter-item {
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 10px;
+            background: #f0f0f0;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-left: 4px solid transparent;
+        }
+
+        .chapter-item:hover {
+            background: #e0e0e0;
+            transform: translateX(5px);
+        }
+
+        .chapter-item.active {
+            background: #667eea;
+            color: white;
+            border-left-color: #764ba2;
+        }
+
+        .chapter-item.locked {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .chapter-item.locked:hover {
+            transform: none;
+            background: #f0f0f0;
+        }
+
+        .chapter-number {
+            font-weight: bold;
+            margin-right: 10px;
+            display: inline-block;
+            width: 20px;
+        }
+
+        .chapter-title {
+            font-weight: bold;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .chapter-duration {
+            font-size: 0.8em;
+            opacity: 0.8;
+        }
+
+        /* 游戏化元素 */
+        .gamification {
+            margin-top: 30px;
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .gamification h2 {
+            margin-bottom: 20px;
+            color: #667eea;
+            font-size: 1.5em;
+        }
+
+        .progress-section {
+            margin-bottom: 30px;
+        }
+
+        .progress-title {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 20px;
+            background: #f0f0f0;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            width: 16.67%; /* 默认显示第一个章节已完成 */
+            transition: width 0.5s ease;
+        }
+
+        .achievements {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .achievement-item {
+            width: 80px;
+            height: 80px;
+            border-radius: 10px;
+            background: #f0f0f0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            font-size: 0.8em;
+            transition: all 0.3s ease;
+        }
+
+        .achievement-item.unlocked {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            transform: scale(1.05);
+        }
+
+        .achievement-icon {
+            font-size: 1.5em;
+            margin-bottom: 5px;
+        }
+
+        /* 响应式设计 */
+        /* 编辑模式样式 */
+        #toggle-edit-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1em;
+            margin-top: 10px;
+        }
+
+        #toggle-edit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+        }
+
+        #edit-panel {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+        }
+
+        .edit-controls {
+            margin-bottom: 20px;
+        }
+
+        .edit-controls button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-right: 10px;
+        }
+
+        .edit-controls button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+        }
+
+        .chapter-edit-form {
+            background: #f9f9f9;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border: 1px solid #e0e0e0;
+        }
+
+        .chapter-edit-form h3 {
+            margin-top: 0;
+            color: #333;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #555;
+        }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1em;
+        }
+
+        .form-group textarea {
+            height: 60px;
+            resize: vertical;
+        }
+
+        @media (max-width: 900px) {
+            .main-content {
+                flex-direction: column;
+            }
+
+            .chapters-section {
+                width: 100%;
+            }
+
+            .video-section {
+                min-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>合思入职高能攻略</h1>
+            <p>6个视频切片带你快速融入合思大家庭</p>
+            <button id="toggle-edit-btn" onclick="showPasswordModal()">进入编辑模式</button>
+        </header>
+
+        <!-- 密码验证模态框 -->
+        <div id="password-modal" class="modal" style="display: none;">
+            <div class="modal-content">
+                <h3>请输入管理员密码</h3>
+                <input type="password" id="admin-password" placeholder="输入密码">
+                <div class="modal-controls">
+                    <button onclick="verifyPassword()">确认</button>
+                    <button onclick="hidePasswordModal()">取消</button>
+                </div>
+                <div id="password-error" style="color: red; margin-top: 10px; display: none;">密码错误</div>
+            </div>
+        </div>
+        
+        <!-- 编辑模式面板 -->
+        <div id="edit-panel" style="display: none;">
+            <h2>内容编辑</h2>
+            <div class="edit-controls">
+                <button onclick="saveChanges()">保存修改</button>
+                <button onclick="cancelEdit()">取消</button>
+            </div>
+            <div id="edit-form">
+                <!-- 编辑表单将通过JavaScript动态生成 -->
+            </div>
+        </div>
+
+        <div class="main-content">
+            <!-- 视频播放器 -->
+            <div class="video-section">
+                <div class="video-player">
+                    <!-- 视频元素 -->
+                    <video id="video-player" controls style="display: none; width: 100%; height: auto;">
+                        <source src="" type="video/mp4">
+                        您的浏览器不支持HTML5视频播放
+                    </video>
+                    <!-- 视频占位符 -->
+                    <div class="video-placeholder" id="video-placeholder">
+                        <h2>身份解锁：初识合思</h2>
+                        <p>EP01 | 2分钟</p>
+                        <p>了解合思的基本情况、文化价值观和品牌理念</p>
+                        <div class="play-button" onclick="playVideo()">▶</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 章节选择 -->
+            <div class="chapters-section">
+                <h2>视频章节</h2>
+                <ul class="chapter-list">
+                    <li class="chapter-item active" onclick="selectChapter(0)">
+                        <span class="chapter-number">01</span>
+                        <span class="chapter-title">身份解锁：初识合思</span>
+                        <span class="chapter-duration">2分钟</span>
+                    </li>
+                    <li class="chapter-item locked" onclick="selectChapter(1)">
+                        <span class="chapter-number">02</span>
+                        <span class="chapter-title">装备配置：办公账号</span>
+                        <span class="chapter-duration">2分30秒</span>
+                    </li>
+                    <li class="chapter-item locked" onclick="selectChapter(2)">
+                        <span class="chapter-number">03</span>
+                        <span class="chapter-title">生存法则：考勤与IT</span>
+                        <span class="chapter-duration">1分40秒</span>
+                    </li>
+                    <li class="chapter-item locked" onclick="selectChapter(3)">
+                        <span class="chapter-number">04</span>
+                        <span class="chapter-title">升级打怪：成长里程碑</span>
+                        <span class="chapter-duration">1分50秒</span>
+                    </li>
+                    <li class="chapter-item locked" onclick="selectChapter(4)">
+                        <span class="chapter-number">05</span>
+                        <span class="chapter-title">最强大脑：知识宝库</span>
+                        <span class="chapter-duration">1分30秒</span>
+                    </li>
+                    <li class="chapter-item locked" onclick="selectChapter(5)">
+                        <span class="chapter-number">06</span>
+                        <span class="chapter-title">呼叫支援：找人地图</span>
+                        <span class="chapter-duration">1分20秒</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- 游戏化元素 -->
+        <div class="gamification">
+            <h2>入职进度</h2>
+            
+            <div class="progress-section">
+                <div class="progress-title">
+                    <span>完成进度</span>
+                    <span id="progress-text">17%</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+            </div>
+
+            <h2>成就徽章</h2>
+            <div class="achievements">
+                <div class="achievement-item unlocked">
+                    <div class="achievement-icon">🎓</div>
+                    <div>初识合思</div>
+                </div>
+                <div class="achievement-item">
+                    <div class="achievement-icon">🔐</div>
+                    <div>装备达人</div>
+                </div>
+                <div class="achievement-item">
+                    <div class="achievement-icon">⏰</div>
+                    <div>考勤专家</div>
+                </div>
+                <div class="achievement-item">
+                    <div class="achievement-icon">🚀</div>
+                    <div>升级大师</div>
+                </div>
+                <div class="achievement-item">
+                    <div class="achievement-icon">🧠</div>
+                    <div>知识渊博</div>
+                </div>
+                <div class="achievement-item">
+                    <div class="achievement-icon">📞</div>
+                    <div>支援先锋</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 从localStorage加载章节数据，如果没有则使用默认数据
+        function loadChapters() {
+            const savedChapters = localStorage.getItem('onboardingChapters');
+            if (savedChapters) {
+                return JSON.parse(savedChapters);
+            }
+            // 默认章节数据，包含视频文件路径
+            return [
+                {
+                    id: 0,
+                    title: "身份解锁：初识合思",
+                    duration: "2分钟",
+                    description: "了解合思的基本情况、文化价值观和品牌理念",
+                    videoPath: "videos/1.mp4" // 视频文件路径
+                },
+                {
+                    id: 1,
+                    title: "装备配置：办公账号",
+                    duration: "2分30秒",
+                    description: "学习网络连接、SSO账号激活和必备软件下载",
+                    videoPath: "videos/2.mp4" // 视频文件路径
+                },
+                {
+                    id: 2,
+                    title: "生存法则：考勤与IT",
+                    duration: "1分40秒",
+                    description: "掌握考勤打卡规则和IT支持服务",
+                    videoPath: "videos/3.mp4" // 视频文件路径
+                },
+                {
+                    id: 3,
+                    title: "升级打怪：成长里程碑",
+                    duration: "1分50秒",
+                    description: "了解入职后的成长路径和关键时间点",
+                    videoPath: "videos/4.mp4" // 视频文件路径
+                },
+                {
+                    id: 4,
+                    title: "最强大脑：知识宝库",
+                    duration: "1分30秒",
+                    description: "探索合思的知识库和学习资源",
+                    videoPath: "videos/5.mp4" // 视频文件路径
+                },
+                {
+                    id: 5,
+                    title: "呼叫支援：找人地图",
+                    duration: "1分20秒",
+                    description: "认识各部门职能和联络人",
+                    videoPath: "videos/6.mp4" // 视频文件路径
+                }
+            ];
+        }
+
+        // 保存章节数据到localStorage
+        function saveChapters() {
+            localStorage.setItem('onboardingChapters', JSON.stringify(chapters));
+        }
+
+        // 章节数据
+        let chapters = loadChapters();
+
+        // 当前选中的章节
+        let currentChapter = 0;
+
+        // 编辑模式状态
+        let isEditMode = false;
+
+        // 播放视频
+        function playVideo() {
+            const videoPlayer = document.getElementById('video-player');
+            const videoPlaceholder = document.getElementById('video-placeholder');
+            const chapter = chapters[currentChapter];
+            
+            // 加载视频源
+            videoPlayer.src = chapter.videoPath;
+            
+            // 显示视频播放器，隐藏占位符
+            videoPlayer.style.display = 'block';
+            videoPlaceholder.style.display = 'none';
+            
+            // 播放视频
+            videoPlayer.play();
+            
+            // 添加视频结束事件监听
+            videoPlayer.onended = function() {
+                // 视频播放完毕，解锁下一章节
+                unlockNextChapter();
+                
+                // 如果不是最后一章，自动跳转到下一章节
+                if (currentChapter < chapters.length - 1) {
+                    // 延迟2秒后自动跳转，给用户缓冲时间
+                    setTimeout(() => {
+                        selectChapter(currentChapter + 1);
+                        playVideo();
+                    }, 2000);
+                } else {
+                    // 最后一章播放完毕，显示完成信息
+                    alert('恭喜您完成了所有入职视频的学习！');
+                    // 可以添加其他完成后的逻辑，如显示成就等
+                }
+            };
+        }
+
+        // 选择章节
+        function selectChapter(chapterId) {
+            // 检查章节是否已解锁
+            const chapterItem = document.querySelectorAll('.chapter-item')[chapterId];
+            if (chapterItem.classList.contains('locked')) {
+                alert('请先完成前面的章节');
+                return;
+            }
+
+            // 更新当前章节
+            currentChapter = chapterId;
+
+            // 更新UI
+            document.querySelectorAll('.chapter-item').forEach((item, index) => {
+                item.classList.remove('active');
+                if (index === chapterId) {
+                    item.classList.add('active');
+                }
+            });
+
+            // 获取章节信息
+            const chapter = chapters[chapterId];
+            
+            // 隐藏视频播放器，显示占位符
+            const videoPlayer = document.getElementById('video-player');
+            const videoPlaceholder = document.getElementById('video-placeholder');
+            videoPlayer.style.display = 'none';
+            videoPlaceholder.style.display = 'block';
+            
+            // 暂停视频播放
+            videoPlayer.pause();
+            
+            // 更新视频占位符
+            videoPlaceholder.innerHTML = `
+                <h2>${chapter.title}</h2>
+                <p>EP0${chapterId + 1} | ${chapter.duration}</p>
+                <p>${chapter.description}</p>
+                <div class="play-button" onclick="playVideo()">▶</div>
+            `;
+        }
+
+        // 解锁下一章（示例函数，实际应用中可以根据视频观看完成情况调用）
+        function unlockNextChapter() {
+            if (currentChapter < chapters.length - 1) {
+                const nextChapterItem = document.querySelectorAll('.chapter-item')[currentChapter + 1];
+                nextChapterItem.classList.remove('locked');
+                
+                // 更新进度
+                updateProgress(currentChapter + 2);
+            }
+        }
+
+        // 更新进度
+        function updateProgress(completedChapters) {
+            const totalChapters = chapters.length;
+            const progress = Math.round((completedChapters / totalChapters) * 100);
+            
+            document.getElementById('progress-text').textContent = `${progress}%`;
+            document.getElementById('progress-fill').style.width = `${progress}%`;
+        }
+
+        // 管理员密码（实际应用中应该使用更安全的认证方式）
+        const ADMIN_PASSWORD = 'admin123'; // 可以根据需要修改
+
+        // 显示密码模态框
+        function showPasswordModal() {
+            document.getElementById('password-modal').style.display = 'flex';
+        }
+
+        // 隐藏密码模态框
+        function hidePasswordModal() {
+            document.getElementById('password-modal').style.display = 'none';
+            document.getElementById('admin-password').value = '';
+            document.getElementById('password-error').style.display = 'none';
+        }
+
+        // 验证密码
+        function verifyPassword() {
+            const password = document.getElementById('admin-password').value;
+            const errorElement = document.getElementById('password-error');
+            
+            if (password === ADMIN_PASSWORD) {
+                hidePasswordModal();
+                toggleEditMode(); // 密码正确，进入编辑模式
+            } else {
+                errorElement.style.display = 'block';
+            }
+        }
+
+        // 切换编辑模式
+        function toggleEditMode() {
+            isEditMode = !isEditMode;
+            const editPanel = document.getElementById('edit-panel');
+            const toggleBtn = document.getElementById('toggle-edit-btn');
+            
+            if (isEditMode) {
+                editPanel.style.display = 'block';
+                toggleBtn.textContent = '退出编辑模式';
+                generateEditForm();
+            } else {
+                editPanel.style.display = 'none';
+                toggleBtn.textContent = '进入编辑模式';
+            }
+        }
+
+        // 生成编辑表单
+        function generateEditForm() {
+            const editForm = document.getElementById('edit-form');
+            editForm.innerHTML = '';
+            
+            chapters.forEach((chapter, index) => {
+                const form = document.createElement('div');
+                form.className = 'chapter-edit-form';
+                form.innerHTML = `
+                    <h3>章节 ${index + 1}</h3>
+                    <div class="form-group">
+                        <label for="title-${index}">标题</label>
+                        <input type="text" id="title-${index}" value="${chapter.title}">
+                    </div>
+                    <div class="form-group">
+                        <label for="duration-${index}">时长</label>
+                        <input type="text" id="duration-${index}" value="${chapter.duration}">
+                    </div>
+                    <div class="form-group">
+                        <label for="description-${index}">描述</label>
+                        <textarea id="description-${index}">${chapter.description}</textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="videoPath-${index}">视频路径</label>
+                        <input type="text" id="videoPath-${index}" value="${chapter.videoPath}" placeholder="videos/episode_${index + 1}.mp4">
+                    </div>
+                    <div class="form-group">
+                        <label for="unlocked-${index}">已解锁</label>
+                        <input type="checkbox" id="unlocked-${index}" ${chapter.unlocked ? 'checked' : ''}>
+                    </div>
+                `;
+                editForm.appendChild(form);
+            });
+        }
+
+        // 保存修改
+        function saveChanges() {
+            // 更新章节数据
+            chapters.forEach((chapter, index) => {
+                chapter.title = document.getElementById(`title-${index}`).value;
+                chapter.duration = document.getElementById(`duration-${index}`).value;
+                chapter.description = document.getElementById(`description-${index}`).value;
+                chapter.videoPath = document.getElementById(`videoPath-${index}`).value;
+                chapter.unlocked = document.getElementById(`unlocked-${index}`).checked;
+            });
+            
+            // 保存到localStorage
+            saveChapters();
+            
+            // 更新UI
+            updateChapterList();
+            updateVideoPlayer();
+            
+            // 退出编辑模式
+            toggleEditMode();
+            
+            alert('修改已保存！');
+        }
+
+        // 取消编辑
+        function cancelEdit() {
+            toggleEditMode();
+        }
+
+        // 更新章节列表
+        function updateChapterList() {
+            const chapterList = document.querySelector('.chapter-list');
+            chapterList.innerHTML = '';
+            
+            chapters.forEach((chapter, index) => {
+                const li = document.createElement('li');
+                li.className = `chapter-item ${index === currentChapter ? 'active' : ''} ${index > currentChapter ? 'locked' : ''}`;
+                li.onclick = () => selectChapter(index);
+                li.innerHTML = `
+                    <span class="chapter-number">${String(index + 1).padStart(2, '0')}</span>
+                    <span class="chapter-title">${chapter.title}</span>
+                    <span class="chapter-duration">${chapter.duration}</span>
+                `;
+                chapterList.appendChild(li);
+            });
+        }
+
+        // 更新视频播放器
+        function updateVideoPlayer() {
+            const chapter = chapters[currentChapter];
+            const videoPlaceholder = document.querySelector('.video-placeholder');
+            videoPlaceholder.innerHTML = `
+                <h2>${chapter.title}</h2>
+                <p>EP0${currentChapter + 1} | ${chapter.duration}</p>
+                <p>${chapter.description}</p>
+                <div class="play-button" onclick="playVideo()">▶</div>
+            `;
+        }
+    </script>
+</body>
+</html>

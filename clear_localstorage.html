@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>清除视频播放器数据</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            text-align: center;
+        }
+        .container {
+            background-color: #f0f0f0;
+            padding: 30px;
+            border-radius: 10px;
+            margin-top: 50px;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        .message {
+            margin-top: 20px;
+            padding: 10px;
+            border-radius: 5px;
+        }
+        .success {
+            background-color: #d4edda;
+            color: #155724;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>视频播放器数据重置</h1>
+        <p>点击下方按钮清除之前保存的视频播放器数据，以便使用新的视频文件路径设置。</p>
+        <button onclick="clearData()">清除数据</button>
+        <div id="message" class="message" style="display: none;"></div>
+    </div>
+
+    <script>
+        function clearData() {
+            localStorage.removeItem('onboardingChapters');
+            const message = document.getElementById('message');
+            message.textContent = '数据已清除！请返回视频播放器页面重新加载。';
+            message.className = 'message success';
+            message.style.display = 'block';
+        }
+    </script>
+</body>
+</html>
